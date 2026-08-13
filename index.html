@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vinícius Modas</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,Helvetica,sans-serif;background:#f7f5f2;color:#171717}
+header{background:#111;color:#fff;padding:18px 6%;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:10}
+.logo{font-size:27px;font-weight:800;letter-spacing:1px}.logo span{color:#d4a574}
+nav a{color:#fff;text-decoration:none;margin-left:25px;font-size:14px}
+.hero{min-height:72vh;padding:70px 7%;display:flex;align-items:center;background:linear-gradient(110deg,#171717 0%,#292725 55%,#d4a574 160%);color:white}
+.hero div{max-width:650px}.tag{color:#d4a574;font-weight:bold;letter-spacing:3px;font-size:13px}
+h1{font-size:clamp(44px,8vw,82px);line-height:.95;margin:18px 0}
+.hero p{font-size:18px;line-height:1.6;color:#ddd;margin-bottom:28px}
+.btn{display:inline-block;background:#d4a574;color:#111;padding:15px 25px;text-decoration:none;font-weight:bold;border-radius:3px}
+section{padding:65px 7%}h2{text-align:center;font-size:34px;margin-bottom:35px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:22px}
+.card{background:white;border-radius:10px;overflow:hidden;box-shadow:0 8px 25px #00000012}
+.photo{height:280px;display:flex;align-items:center;justify-content:center;font-size:55px;background:linear-gradient(135deg,#e9e4de,#b7afa5)}
+.info{padding:18px}.info h3{margin-bottom:8px}.price{font-weight:bold;font-size:19px;color:#9b6d42;margin:12px 0}
+.about{background:#111;color:#fff;text-align:center}.about p{max-width:700px;margin:auto;color:#ccc;line-height:1.7}
+footer{background:#0a0a0a;color:#aaa;text-align:center;padding:28px}
+@media(max-width:650px){nav{display:none}.hero{min-height:65vh}.photo{height:230px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">VINÍCIUS <span>MODAS</span></div>
+  <nav><a href="#inicio">Início</a><a href="#colecao">Coleção</a><a href="#sobre">Sobre</a></nav>
+</header>
+
+<main>
+<section class="hero" id="inicio">
+  <div>
+    <div class="tag">ESTILO • QUALIDADE • ATITUDE</div>
+    <h1>Vista o seu melhor.</h1>
+    <p>Descubra a nova coleção da Vinícius Modas: peças modernas, elegantes e feitas para destacar o seu estilo.</p>
+    <a class="btn" href="#colecao">VER COLEÇÃO</a>
+  </div>
+</section>
+
+<section id="colecao">
+  <h2>Nova coleção</h2>
+  <div class="grid">
+    <article class="card"><div class="photo">👕</div><div class="info"><h3>Camiseta Premium</h3><p>Modelagem moderna e confortável.</p><div class="price">R$ 89,90</div><a class="btn" href="https://wa.me/?text=Olá! Tenho interesse na Camiseta Premium da Vinícius Modas.">Comprar</a></div></article>
+    <article class="card"><div class="photo">👖</div><div class="info"><h3>Calça Jeans</h3><p>Estilo versátil para qualquer ocasião.</p><div class="price">R$ 159,90</div><a class="btn" href="https://wa.me/?text=Olá! Tenho interesse na Calça Jeans da Vinícius Modas.">Comprar</a></div></article>
+    <article class="card"><div class="photo">🧥</div><div class="info"><h3>Jaqueta Urban</h3><p>Visual marcante para completar o look.</p><div class="price">R$ 219,90</div><a class="btn" href="https://wa.me/?text=Olá! Tenho interesse na Jaqueta Urban da Vinícius Modas.">Comprar</a></div></article>
+    <article class="card"><div class="photo">👟</div><div class="info"><h3>Tênis Casual</h3><p>Conforto e estilo para o dia a dia.</p><div class="price">R$ 199,90</div><a class="btn" href="https://wa.me/?text=Olá! Tenho interesse no Tênis Casual da Vinícius Modas.">Comprar</a></div></article>
+  </div>
+</section>
+
+<section class="about" id="sobre">
+  <h2>Vinícius Modas</h2>
+  <p>Uma loja pensada para quem gosta de moda, personalidade e qualidade. Escolha suas peças favoritas e fale conosco para finalizar seu pedido.</p>
+</section>
+</main>
+
+<footer>© 2026 Vinícius Modas • Todos os direitos reservados.</footer>
+</body>
+</html>
