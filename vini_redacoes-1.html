@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vini Redações</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:linear-gradient(135deg,#160b2b,#4c147d,#160b2b);color:#fff;min-height:100vh}
+header{text-align:center;padding:28px 15px 18px}
+.logo{font-size:38px;font-weight:900;letter-spacing:-1px;text-shadow:0 0 20px #ff4fd8}
+.logo span{color:#ff65d9}
+header p{margin:7px 0;color:#e8d9f5}
+.container{width:min(94%,850px);margin:auto}
+.card{background:#ffffff12;border:1px solid #ffffff20;border-radius:24px;padding:20px;box-shadow:0 18px 55px #0005;backdrop-filter:blur(12px);margin-bottom:18px}
+label{display:block;font-weight:800;margin-bottom:8px}
+textarea,select{width:100%;border:1px solid #ffffff25;background:#10091c;color:#fff;border-radius:15px;padding:14px;font-size:16px;outline:none}
+textarea{min-height:120px;resize:vertical}
+select{margin-bottom:14px}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+button{border:0;border-radius:14px;padding:13px 18px;font-weight:800;font-size:15px;cursor:pointer}
+.primary{background:linear-gradient(90deg,#ff3fc7,#a855f7);color:#fff;flex:1}
+.secondary{background:#ffffff15;color:#fff;border:1px solid #ffffff25}
+.result{white-space:pre-wrap;line-height:1.75;font-size:17px;color:#f9efff}
+.result.empty{color:#bba8ca;text-align:center}
+.info{display:flex;justify-content:space-between;gap:10px;color:#d8c8e5;font-size:14px;margin-top:10px}
+.notice{color:#ffd7f5;font-size:13px;margin-top:12px;line-height:1.5}
+footer{text-align:center;padding:15px;color:#bfaecc;font-size:13px}
+@media(max-width:550px){.logo{font-size:31px}.card{padding:16px}.result{font-size:16px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">✨ Vini <span>Redações</span></div>
+  <p>Seu espaço para organizar ideias e criar redações.</p>
+</header>
+
+<main class="container">
+<section class="card">
+  <label for="tema">📝 Digite o tema da redação</label>
+  <textarea id="tema" placeholder="Ex.: Os impactos das redes sociais na sociedade brasileira"></textarea>
+
+  <label for="nivel">🎓 Nível</label>
+  <select id="nivel">
+    <option>Ensino Fundamental</option>
+    <option selected>Ensino Médio</option>
+    <option>Modelo ENEM</option>
+  </select>
+
+  <div class="actions">
+    <button class="primary" onclick="gerar()">✨ Gerar redação</button>
+    <button class="secondary" onclick="limpar()">🗑️ Limpar</button>
+  </div>
+  <div class="notice">Esta versão funciona sem servidor e gera um modelo estruturado a partir do tema. Para geração livre por IA, será necessário conectar uma API de IA.</div>
+</section>
+
+<section class="card">
+  <label>📚 Sua redação</label>
+  <div id="resultado" class="result empty">Digite um tema acima e toque em “Gerar redação”.</div>
+  <div class="info"><span id="contagem">0 palavras</span><button class="secondary" onclick="copiar()">📋 Copiar</button></div>
+</section>
+</main>
+
+<footer>Vini Redações • Feito para estudar e praticar ✍️</footer>
+
+<script>
+function gerar(){
+  const tema=document.getElementById("tema").value.trim();
+  const nivel=document.getElementById("nivel").value;
+  const out=document.getElementById("resultado");
+  if(!tema){out.className="result empty";out.textContent="Digite um tema primeiro.";return;}
+
+  const texto =
+`Título: ${tema}
+
+Introdução
+A sociedade brasileira enfrenta diferentes desafios relacionados a ${tema.toLowerCase()}. Esse assunto merece atenção, pois seus efeitos podem alcançar diferentes grupos sociais e influenciar a forma como as pessoas vivem, estudam e participam da sociedade. Nesse contexto, é importante compreender as causas do problema e buscar caminhos para enfrentá-lo.
+
+Desenvolvimento 1
+Em primeiro lugar, ${tema.toLowerCase()} está relacionado a fatores sociais, culturais e educacionais. A falta de informação e de debates qualificados pode dificultar a compreensão do problema e favorecer a permanência de situações que precisam ser transformadas. Por isso, escolas, famílias e instituições têm papel importante na formação de cidadãos mais conscientes e preparados para lidar com essa questão.
+
+Desenvolvimento 2
+Além disso, a participação do poder público e da sociedade é fundamental. A criação de ações educativas, campanhas de conscientização e políticas públicas pode contribuir para reduzir os impactos do problema. Ao mesmo tempo, cada cidadão pode colaborar por meio de atitudes responsáveis, do respeito ao próximo e da busca por informações confiáveis.
+
+Conclusão
+Portanto, ${tema.toLowerCase()} deve ser enfrentado por meio de ações conjuntas. O poder público deve promover medidas educativas e políticas eficientes, enquanto escolas e famílias podem ampliar o diálogo e a conscientização. Dessa maneira, será possível construir uma sociedade mais informada, responsável e preparada para enfrentar esse desafio.
+
+Modelo selecionado: ${nivel}`;
+
+  out.className="result";out.textContent=texto;
+  contar();
+}
+function contar(){
+  const t=document.getElementById("resultado").textContent.trim();
+  const n=t? t.split(/\s+/).length:0;
+  document.getElementById("contagem").textContent=n+" palavras";
+}
+function limpar(){
+  document.getElementById("tema").value="";
+  document.getElementById("resultado").className="result empty";
+  document.getElementById("resultado").textContent="Digite um tema acima e toque em “Gerar redação”.";
+  document.getElementById("contagem").textContent="0 palavras";
+}
+async function copiar(){
+  const t=document.getElementById("resultado").textContent;
+  if(!t || document.getElementById("resultado").classList.contains("empty")) return;
+  try{await navigator.clipboard.writeText(t);alert("Redação copiada! 📋");}
+  catch(e){alert("Selecione e copie o texto manualmente.");}
+}
+</script>
+</body>
+</html>
